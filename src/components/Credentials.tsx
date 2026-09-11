@@ -3,7 +3,7 @@ import { credentials } from "@/lib/content";
 
 export function Credentials() {
   return (
-    <section id="eidikefsi" className="border-t border-line/60 bg-ink-2 py-24 lg:py-32">
+    <section className="border-t border-line/60 bg-ink-2 py-24 lg:py-32">
       <div className="mx-auto max-w-[1400px] px-5 lg:px-10">
         <Reveal>
           <h2 className="max-w-[18ch] font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-bone md:text-4xl lg:text-5xl">

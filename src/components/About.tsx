@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { Reveal } from "@/components/Reveal";
 import { practice } from "@/lib/content";
 
@@ -45,6 +47,16 @@ export function About() {
                 {practice.name}, {practice.role}
               </footer>
             </blockquote>
+          </Reveal>
+
+          <Reveal delay={0.18}>
+            <Link
+              href="/viografiko"
+              className="mt-10 inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 font-display text-[14px] font-semibold whitespace-nowrap text-bone transition-colors hover:border-accent/60"
+            >
+              Σπουδές και εξειδίκευση
+              <ArrowUpRight size={16} />
+            </Link>
           </Reveal>
         </div>
       </div>

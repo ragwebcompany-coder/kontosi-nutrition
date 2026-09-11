@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { motion, useMotionValueEvent, useScroll } from "motion/react";
 import { List, X, Phone } from "@phosphor-icons/react";
@@ -9,19 +11,25 @@ import { ctaLabel, nav, practice } from "@/lib/content";
 export function Nav() {
   const [open, setOpen] = useState(false);
   const [solid, setSolid] = useState(false);
+  const pathname = usePathname();
   const { scrollY } = useScroll();
 
   // Feedback: the bar earns a background only once it sits over content.
   useMotionValueEvent(scrollY, "change", (v) => setSolid(v > 40));
 
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname.startsWith(href);
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
-        solid ? "bg-ink/85 backdrop-blur-xl border-b border-line/70" : "border-b border-transparent"
+        solid || open
+          ? "border-b border-line/70 bg-ink/85 backdrop-blur-xl"
+          : "border-b border-transparent"
       }`}
     >
       <div className="mx-auto flex h-[68px] max-w-[1400px] items-center justify-between gap-6 px-5 lg:px-10">
-        <a href="#top" className="flex items-center gap-3">
+        <Link href="/" className="flex items-center gap-3">
           <Image
             src="/logo.png"
             alt=""
@@ -33,17 +41,20 @@ export function Nav() {
           <span className="font-display text-[15px] font-semibold tracking-tight text-bone">
             {practice.name}
           </span>
-        </a>
+        </Link>
 
         <nav className="hidden items-center gap-8 lg:flex">
           {nav.map((item) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
-              className="font-body text-[14px] text-muted transition-colors hover:text-bone"
+              aria-current={isActive(item.href) ? "page" : undefined}
+              className={`font-body text-[14px] transition-colors hover:text-bone ${
+                isActive(item.href) ? "text-bone" : "text-muted"
+              }`}
             >
               {item.label}
-            </a>
+            </Link>
           ))}
           <a
             href={`tel:+30${practice.mobile}`}
@@ -74,14 +85,16 @@ export function Nav() {
         >
           <nav className="flex flex-col">
             {nav.map((item) => (
-              <a
+              <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="border-b border-line/60 py-4 font-display text-lg text-bone"
+                className={`border-b border-line/60 py-4 font-display text-lg ${
+                  isActive(item.href) ? "text-accent" : "text-bone"
+                }`}
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
             <a
               href={`tel:+30${practice.mobile}`}

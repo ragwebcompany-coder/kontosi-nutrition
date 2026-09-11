@@ -4,21 +4,18 @@ import { ctaLabel, offices, practice } from "@/lib/content";
 
 export function Contact() {
   return (
-    <section id="epikoinonia" className="bg-ink py-24 lg:py-32">
+    <section className="bg-ink py-24 lg:py-32">
       <div className="mx-auto max-w-[1400px] px-5 lg:px-10">
         <Reveal>
           <div className="overflow-hidden rounded-[24px] border border-line bg-ink-2 p-8 md:p-12 lg:p-16">
             <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
               <div>
-                <p className="font-body text-[12px] uppercase tracking-[0.24em] text-accent">
-                  Επικοινωνία
-                </p>
-                <h2 className="mt-5 max-w-[18ch] font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-bone md:text-4xl">
-                  Ας δούμε μαζί το επόμενο βήμα
+                <h2 className="max-w-[18ch] font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-bone md:text-4xl">
+                  Στοιχεία επικοινωνίας
                 </h2>
                 <p className="mt-5 max-w-[46ch] font-body text-[16px] leading-relaxed text-muted">
-                  Τα ραντεβού κλείνονται τηλεφωνικά. Πείτε μου τι σας απασχολεί και
-                  ποιο γραφείο σας εξυπηρετεί, και βρίσκουμε την πρώτη διαθέσιμη ώρα.
+                  Καλέστε στο κινητό για ραντεβού και στα σταθερά των γραφείων τις
+                  μέρες που λειτουργούν. Το email είναι για ό,τι δεν βιάζεται.
                 </p>
 
                 <a

@@ -1,34 +1,68 @@
 import Image from "next/image";
-import { nav, practice } from "@/lib/content";
+import Link from "next/link";
+import { nav, offices, practice, services } from "@/lib/content";
 
 export function Footer() {
   return (
-    <footer className="border-t border-line/60 bg-ink-2 py-14">
-      <div className="mx-auto flex max-w-[1400px] flex-col gap-10 px-5 lg:flex-row lg:items-end lg:justify-between lg:px-10">
+    <footer className="border-t border-line/60 bg-ink-2 py-16">
+      <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-12 px-5 md:grid-cols-[1.2fr_1fr_1fr] lg:gap-16 lg:px-10">
         <div>
           <Image src="/logo.png" alt="" width={1200} height={813} className="h-11 w-auto" />
           <p className="mt-5 font-display text-[16px] font-bold tracking-tight text-bone">
             {practice.name}
           </p>
           <p className="mt-1 font-body text-[14.5px] text-muted">{practice.role}</p>
+          <a
+            href={`tel:+30${practice.mobile}`}
+            className="mt-4 inline-block font-body text-[14.5px] text-bone transition-colors hover:text-accent"
+          >
+            {practice.mobilePretty}
+          </a>
         </div>
 
-        <nav className="flex flex-wrap gap-x-7 gap-y-3">
-          {nav.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="font-body text-[14.5px] text-muted transition-colors hover:text-bone"
-            >
-              {item.label}
-            </a>
-          ))}
+        <nav aria-label="Σελίδες">
+          <h2 className="font-display text-[14px] font-bold tracking-tight text-bone">
+            Σελίδες
+          </h2>
+          <ul className="mt-4 flex flex-col gap-2.5">
+            {nav.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="font-body text-[14.5px] text-muted transition-colors hover:text-bone"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav aria-label="Υπηρεσίες">
+          <h2 className="font-display text-[14px] font-bold tracking-tight text-bone">
+            Υπηρεσίες
+          </h2>
+          <ul className="mt-4 flex flex-col gap-2.5">
+            {services.map((service) => (
+              <li key={service.slug}>
+                <Link
+                  href={`/ypiresies/${service.slug}`}
+                  className="font-body text-[14.5px] text-muted transition-colors hover:text-bone"
+                >
+                  {service.shortTitle}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </nav>
       </div>
 
-      <div className="mx-auto mt-12 max-w-[1400px] border-t border-line px-5 pt-6 lg:px-10">
+      <div className="mx-auto mt-14 flex max-w-[1400px] flex-col gap-3 border-t border-line px-5 pt-6 md:flex-row md:items-center md:justify-between lg:px-10">
         <p className="font-body text-[13px] text-muted">
           {new Date().getFullYear()} {practice.name}. Με επιφύλαξη παντός δικαιώματος.
+        </p>
+        <p className="font-body text-[13px] text-muted">
+          {offices.map((o) => `${o.city}, ${o.address}`).join(" · ")}
         </p>
       </div>
     </footer>

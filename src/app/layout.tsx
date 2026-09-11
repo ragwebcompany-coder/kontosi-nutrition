@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { Manrope, Commissioner } from "next/font/google";
 import "./globals.css";
-import { practice } from "@/lib/content";
+import { Footer } from "@/components/Footer";
+import { Grain } from "@/components/Grain";
+import { Nav } from "@/components/Nav";
+import { offices, practice } from "@/lib/content";
 
 const manrope = Manrope({
   subsets: ["greek", "latin"],
@@ -15,10 +18,14 @@ const commissioner = Commissioner({
   display: "swap",
 });
 
+export const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://kontosi-nutrition.vercel.app";
+
 const description =
   "Διαιτολογικά γραφεία σε Λάρισα και Τύρναβο. Κλινική διατροφή με εξειδίκευση (MSc) στη νεφρολογική φροντίδα, μεταβολικά νοσήματα, διαχείριση βάρους και διατροφή ανά στάδιο ζωής.";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: `${practice.name} | ${practice.role} σε Λάρισα και Τύρναβο`,
     template: `%s | ${practice.name}`,
@@ -33,12 +40,39 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Nutritionist",
+  name: practice.name,
+  jobTitle: practice.role,
+  url: siteUrl,
+  telephone: `+30${practice.mobile}`,
+  email: practice.email,
+  areaServed: ["Λάρισα", "Τύρναβος"],
+  address: offices.map((office) => ({
+    "@type": "PostalAddress",
+    streetAddress: office.address,
+    addressLocality: office.city,
+    addressCountry: "GR",
+    telephone: `+30${office.phone}`,
+  })),
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="el" className={`${manrope.variable} ${commissioner.variable}`}>
-      <body>{children}</body>
+      <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
+        <Grain />
+        <Nav />
+        <main>{children}</main>
+        <Footer />
+      </body>
     </html>
   );
 }

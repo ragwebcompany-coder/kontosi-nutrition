@@ -5,7 +5,22 @@ form of 2026-09-07.
 
 ## Stack
 
-Next.js 16 (App Router, static) + Tailwind v4 + Motion. Greek-only UI.
+Next.js 16 (App Router, fully static) + Tailwind v4 + Motion. Greek-only UI.
+
+## Pages
+
+| Route | What it holds |
+| --- | --- |
+| `/` | Hero, credentials, the approach, the four service pillars, both offices |
+| `/viografiko` | Bio, the three qualifications in full, teaching and affiliations |
+| `/ypiresies` | The four pillars as an overview, plus how a session is structured |
+| `/ypiresies/[slug]` | One pillar: intro, everything it covers, the session flow |
+| `/grafeia` | Both offices with addresses, phones, hours and map links |
+| `/epikoinonia` | Phone, email, addresses and the opening hours per office |
+
+`sitemap.xml` and `robots.txt` are generated from the same route list, so a new
+service in `content.ts` shows up in both without extra work. `NEXT_PUBLIC_SITE_URL`
+overrides the canonical host once a real domain exists.
 
 ## Where things live
 
