@@ -3,49 +3,54 @@ import { Reveal } from "@/components/Reveal";
 import { affiliations } from "@/lib/content";
 
 /**
- * Full-bleed media band. Its own layout family, so the page does not read as a
- * third image-and-text split in a row.
+ * Teaching and affiliations. A beige band with one photo panel, so it reads as
+ * its own layout family next to the card grids and the split sections.
  */
 export function Affiliations() {
   return (
-    <section className="relative isolate overflow-hidden border-y border-line/60 bg-ink-2">
-      <Image
-        src="/photos/seminar.jpg"
-        alt="Ενημερωτικό banner της ομάδας The Health Lab σε εκπαιδευτική δράση"
-        fill
-        sizes="100vw"
-        className="object-cover object-[30%_35%] opacity-[0.2]"
-      />
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-ink via-ink/90 to-ink/55" />
+    <section className="border-y border-line/70 bg-paper-2 py-24 lg:py-32">
+      <div className="mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-12 px-5 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20 lg:px-10">
+        <div>
+          <Reveal>
+            <h2 className="max-w-[16ch] font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-ink md:text-4xl lg:text-5xl">
+              Διδασκαλία, σεμινάρια και αρθρογραφία
+            </h2>
+          </Reveal>
 
-      <div className="relative mx-auto max-w-[1400px] px-5 py-24 lg:px-10 lg:py-32">
-        <Reveal>
-          <h2 className="max-w-[24ch] font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-bone md:text-4xl lg:text-5xl">
-            Διδασκαλία, σεμινάρια και αρθρογραφία
-          </h2>
-        </Reveal>
+          <Reveal delay={0.08}>
+            <p className="mt-6 max-w-[48ch] font-body text-[16px] leading-relaxed text-muted md:text-[17px]">
+              Η παιδαγωγική κατάρτιση δεν μένει στο γραφείο. Μεταφέρεται σε τάξεις,
+              σε ομάδες και σε κείμενα για το κοινό.
+            </p>
+          </Reveal>
 
-        <Reveal delay={0.08}>
-          <p className="mt-6 max-w-[54ch] font-body text-[16px] leading-relaxed text-muted md:text-[17px]">
-            Η παιδαγωγική κατάρτιση δεν μένει στο γραφείο. Μεταφέρεται σε τάξεις,
-            σε ομάδες και σε κείμενα για το κοινό.
-          </p>
-        </Reveal>
-
-        <div className="mt-14 grid grid-cols-1 gap-x-14 gap-y-10 md:grid-cols-3">
-          {affiliations.map((item, i) => (
-            <Reveal key={item.name} delay={0.12 + i * 0.07}>
-              <div className="border-t border-accent/50 pt-5">
-                <h3 className="font-display text-lg font-bold tracking-tight text-bone">
-                  {item.name}
-                </h3>
-                <p className="mt-2 max-w-[34ch] font-body text-[15px] leading-relaxed text-muted">
-                  {item.detail}
-                </p>
-              </div>
-            </Reveal>
-          ))}
+          <div className="mt-12 flex flex-col">
+            {affiliations.map((item, i) => (
+              <Reveal key={item.name} delay={0.12 + i * 0.07}>
+                <div className="border-t border-line py-6">
+                  <h3 className="font-display text-lg font-bold tracking-tight text-accent">
+                    {item.name}
+                  </h3>
+                  <p className="mt-2 max-w-[46ch] font-body text-[15.5px] leading-relaxed text-muted">
+                    {item.detail}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </div>
+
+        <Reveal delay={0.1}>
+          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[24px] shadow-panel ring-1 ring-line">
+            <Image
+              src="/photos/seminar.jpg"
+              alt="Ενημερωτικό banner της ομάδας The Health Lab σε εκπαιδευτική δράση"
+              fill
+              sizes="(max-width: 1024px) 100vw, 44vw"
+              className="object-cover object-[16%_42%]"
+            />
+          </div>
+        </Reveal>
       </div>
     </section>
   );

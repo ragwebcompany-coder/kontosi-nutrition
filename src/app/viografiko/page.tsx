@@ -21,10 +21,10 @@ export default function BioPage() {
         lead="Κλινική διατροφή με μεταπτυχιακή εξειδίκευση στη νεφρολογική φροντίδα, και παιδαγωγική κατάρτιση που αλλάζει τον τρόπο με τον οποίο γίνεται η συμβουλευτική μέσα στη συνεδρία."
       />
 
-      <section className="bg-ink py-24 lg:py-32">
+      <section className="bg-paper py-24 lg:py-32">
         <div className="mx-auto grid max-w-[1400px] grid-cols-1 items-start gap-12 px-5 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20 lg:px-10">
           <Reveal>
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[24px] lg:sticky lg:top-28">
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[24px] shadow-panel ring-1 ring-line lg:sticky lg:top-28">
               <Image
                 src="/photos/portrait-consultation.jpg"
                 alt={`Η ${practice.name} στο γραφείο της`}
@@ -33,7 +33,6 @@ export default function BioPage() {
                 sizes="(max-width: 1024px) 100vw, 38vw"
                 className="object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent" />
             </div>
           </Reveal>
 

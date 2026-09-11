@@ -11,10 +11,10 @@ export function ProcessSteps({
   heading?: string;
 }) {
   return (
-    <section className="border-t border-line/60 bg-ink py-24 lg:py-32">
+    <section className="border-t border-line/60 bg-paper py-24 lg:py-32">
       <div className="mx-auto max-w-[1400px] px-5 lg:px-10">
         <Reveal>
-          <h2 className="max-w-[18ch] font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-bone md:text-4xl">
+          <h2 className="max-w-[18ch] font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-ink md:text-4xl">
             {heading}
           </h2>
         </Reveal>
@@ -26,7 +26,7 @@ export function ProcessSteps({
                 <span className="font-display text-[13px] font-bold tracking-tight text-accent">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <h3 className="mt-3 font-display text-lg font-bold tracking-tight text-bone">
+                <h3 className="mt-3 font-display text-lg font-bold tracking-tight text-ink">
                   {step.title}
                 </h3>
                 <p className="mt-2 max-w-[34ch] font-body text-[15px] leading-relaxed text-muted">

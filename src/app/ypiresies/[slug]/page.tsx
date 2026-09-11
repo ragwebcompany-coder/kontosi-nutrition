@@ -42,11 +42,11 @@ export default async function ServicePage({
     <>
       <PageHeader eyebrow="Υπηρεσίες" title={service.title} lead={service.lead} />
 
-      <section className="bg-ink py-20 lg:py-28">
+      <section className="bg-paper py-20 lg:py-28">
         <div className="mx-auto max-w-[1400px] px-5 lg:px-10">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_minmax(0,34rem)] lg:gap-20">
             <Reveal>
-              <p className="max-w-[52ch] font-body text-[17px] leading-relaxed text-bone md:text-[18px]">
+              <p className="max-w-[52ch] font-body text-[17px] leading-relaxed text-ink md:text-[18px]">
                 {service.intro}
               </p>
             </Reveal>
@@ -67,7 +67,7 @@ export default async function ServicePage({
             )}
           </div>
 
-          <h2 className="mt-20 font-display text-2xl font-extrabold tracking-tight text-bone md:text-3xl">
+          <h2 className="mt-20 font-display text-2xl font-extrabold tracking-tight text-ink md:text-3xl">
             Τι περιλαμβάνει
           </h2>
 
@@ -90,9 +90,9 @@ export default async function ServicePage({
 
       <ProcessSteps heading="Πώς δουλεύουμε στη συνεδρία" />
 
-      <section className="border-t border-line/60 bg-ink-2 py-20 lg:py-24">
+      <section className="border-t border-line/60 bg-paper-2 py-20 lg:py-24">
         <div className="mx-auto max-w-[1400px] px-5 lg:px-10">
-          <h2 className="font-display text-xl font-bold tracking-tight text-bone md:text-2xl">
+          <h2 className="font-display text-xl font-bold tracking-tight text-ink md:text-2xl">
             Άλλοι τομείς
           </h2>
           <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
@@ -102,7 +102,7 @@ export default async function ServicePage({
                   href={`/ypiresies/${other.slug}`}
                   className="flex h-full items-start justify-between gap-4 rounded-[24px] border border-line p-6 transition-colors hover:border-accent/50"
                 >
-                  <span className="font-display text-[15.5px] font-semibold leading-snug text-bone">
+                  <span className="font-display text-[15.5px] font-semibold leading-snug text-ink">
                     {other.title}
                   </span>
                   <ArrowUpRight size={18} className="mt-0.5 shrink-0 text-accent" />

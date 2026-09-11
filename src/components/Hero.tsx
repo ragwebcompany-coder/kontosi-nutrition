@@ -30,11 +30,11 @@ export function Hero() {
     <section
       id="top"
       ref={ref}
-      className="relative min-h-[100dvh] overflow-hidden bg-ink"
+      className="relative min-h-[100dvh] overflow-hidden bg-paper"
     >
       <div
         aria-hidden
-        className="absolute -left-40 top-0 h-[70vh] w-[70vh] rounded-full bg-surface/70 blur-[130px]"
+        className="absolute -left-40 top-0 h-[70vh] w-[70vh] rounded-full bg-glow/70 blur-[130px]"
       />
 
       <div className="relative mx-auto grid min-h-[100dvh] max-w-[1400px] grid-cols-1 items-center gap-10 px-5 pb-16 pt-28 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:px-10 lg:pb-20 lg:pt-24">
@@ -50,7 +50,7 @@ export function Hero() {
           <motion.h1
             {...rise}
             transition={{ duration: 0.8, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-6 max-w-[16ch] font-display text-[2.4rem] font-extrabold leading-[1.06] tracking-tight text-bone md:text-5xl lg:text-[3.4rem]"
+            className="mt-6 max-w-[16ch] font-display text-[2.4rem] font-extrabold leading-[1.06] tracking-tight text-ink md:text-5xl lg:text-[3.4rem]"
           >
             Διατροφή σχεδιασμένη στην κλινική σας εικόνα
           </motion.h1>
@@ -71,14 +71,14 @@ export function Hero() {
           >
             <a
               href={`tel:+30${practice.mobile}`}
-              className="inline-flex items-center gap-2 rounded-full bg-accent px-7 py-3.5 font-display text-[15px] font-bold whitespace-nowrap text-ink transition-transform hover:-translate-y-[1px] active:translate-y-0 active:scale-[0.98]"
+              className="inline-flex items-center gap-2 rounded-full bg-gold shadow-cta px-7 py-3.5 font-display text-[15px] font-bold whitespace-nowrap text-ink transition-transform hover:-translate-y-[1px] active:translate-y-0 active:scale-[0.98]"
             >
               <Phone size={18} weight="fill" />
               {ctaLabel}
             </a>
             <a
               href="#ypiresies"
-              className="inline-flex items-center gap-2 rounded-full border border-line bg-ink-2/60 px-7 py-3.5 font-display text-[15px] font-semibold whitespace-nowrap text-bone transition-colors hover:border-accent/60"
+              className="inline-flex items-center gap-2 rounded-full border border-line bg-card/70 px-7 py-3.5 font-display text-[15px] font-semibold whitespace-nowrap text-ink transition-colors hover:border-accent/60"
             >
               Οι υπηρεσίες
               <ArrowDownRight size={17} />
@@ -90,7 +90,7 @@ export function Hero() {
           initial={reduce ? false : { opacity: 0, scale: 1.04 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-          className="relative aspect-[4/5] w-full overflow-hidden rounded-[24px] lg:aspect-[3/4] lg:h-[76vh]"
+          className="relative aspect-[4/5] w-full overflow-hidden rounded-[24px] shadow-panel ring-1 ring-line lg:aspect-[3/4] lg:h-[76vh]"
         >
           <motion.div
             style={reduce ? undefined : { y, scale }}
@@ -105,7 +105,6 @@ export function Hero() {
               className="object-cover object-top"
             />
           </motion.div>
-          <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-transparent" />
         </motion.div>
       </div>
     </section>

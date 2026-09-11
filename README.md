@@ -33,11 +33,17 @@ overrides the canonical host once a real domain exists.
 
 ## Design lock
 
-- One dark forest theme for the whole page, sampled from the logo. Gold
-  (`--color-accent`) is the only accent; the green lives in the logo itself.
+- One light theme for the whole page, taken from the logo: paper and warm beige
+  grounds, deep green-black type, the apple-heart green (`--color-accent`) on
+  labels and rules, and the kidney gold (`--color-gold`) reserved for the single
+  primary action. Every text pair clears WCAG AA on the surface it sits on.
+- Cards are white on paper or beige, lifted with a shadow tinted to the page hue
+  rather than a black drop shadow.
 - Manrope for display, Commissioner for body. Both were chosen because they
   carry a proper Greek subset.
 - Radius rule: panels and media 24px, pills for anything clickable.
+- On small screens `MobileCallBar` pins the phone CTA to the bottom once the
+  hero scrolls away; the footer reserves room for it.
 - Every animation honours `prefers-reduced-motion`.
 
 ## Still missing from the client

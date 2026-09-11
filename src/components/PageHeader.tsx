@@ -14,10 +14,10 @@ export function PageHeader({
   lead?: string;
 }) {
   return (
-    <header className="relative overflow-hidden border-b border-line/60 bg-ink-2 pb-16 pt-32 lg:pb-24 lg:pt-40">
+    <header className="relative overflow-hidden border-b border-line/60 bg-paper-2 pb-16 pt-32 lg:pb-24 lg:pt-40">
       <div
         aria-hidden
-        className="absolute -right-40 -top-40 h-[60vh] w-[60vh] rounded-full bg-surface/60 blur-[140px]"
+        className="absolute -right-40 -top-40 h-[60vh] w-[60vh] rounded-full bg-glow/70 blur-[140px]"
       />
       <div className="relative mx-auto max-w-[1400px] px-5 lg:px-10">
         {eyebrow && (
@@ -28,7 +28,7 @@ export function PageHeader({
           </Reveal>
         )}
         <Reveal delay={0.06}>
-          <h1 className="mt-5 max-w-[20ch] font-display text-[2.4rem] font-extrabold leading-[1.07] tracking-tight text-bone md:text-5xl lg:text-[3.4rem]">
+          <h1 className="mt-5 max-w-[20ch] font-display text-[2.4rem] font-extrabold leading-[1.07] tracking-tight text-ink md:text-5xl lg:text-[3.4rem]">
             {title}
           </h1>
         </Reveal>

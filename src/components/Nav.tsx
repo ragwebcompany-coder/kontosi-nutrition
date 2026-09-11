@@ -24,7 +24,7 @@ export function Nav() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
         solid || open
-          ? "border-b border-line/70 bg-ink/85 backdrop-blur-xl"
+          ? "border-b border-line/70 bg-paper/85 backdrop-blur-xl"
           : "border-b border-transparent"
       }`}
     >
@@ -38,7 +38,7 @@ export function Nav() {
             className="h-8 w-auto"
             priority
           />
-          <span className="font-display text-[15px] font-semibold tracking-tight text-bone">
+          <span className="font-display text-[15px] font-semibold tracking-tight text-ink">
             {practice.name}
           </span>
         </Link>
@@ -49,8 +49,8 @@ export function Nav() {
               key={item.href}
               href={item.href}
               aria-current={isActive(item.href) ? "page" : undefined}
-              className={`font-body text-[14px] transition-colors hover:text-bone ${
-                isActive(item.href) ? "text-bone" : "text-muted"
+              className={`font-body text-[14px] transition-colors hover:text-ink ${
+                isActive(item.href) ? "text-ink" : "text-muted"
               }`}
             >
               {item.label}
@@ -58,7 +58,7 @@ export function Nav() {
           ))}
           <a
             href={`tel:+30${practice.mobile}`}
-            className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 font-display text-[13.5px] font-bold whitespace-nowrap text-ink transition-transform hover:-translate-y-[1px] active:translate-y-0 active:scale-[0.98]"
+            className="inline-flex items-center gap-2 rounded-full bg-gold shadow-cta px-5 py-2.5 font-display text-[13.5px] font-bold whitespace-nowrap text-ink transition-transform hover:-translate-y-[1px] active:translate-y-0 active:scale-[0.98]"
           >
             <Phone size={16} weight="fill" />
             {ctaLabel}
@@ -70,7 +70,7 @@ export function Nav() {
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-label={open ? "Κλείσιμο μενού" : "Άνοιγμα μενού"}
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-bone lg:hidden"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink lg:hidden"
         >
           {open ? <X size={18} /> : <List size={18} />}
         </button>
@@ -81,7 +81,7 @@ export function Nav() {
           initial={{ opacity: 0, y: -8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-          className="border-t border-line bg-ink/95 px-5 pb-6 pt-2 backdrop-blur-xl lg:hidden"
+          className="border-t border-line bg-paper/95 px-5 pb-6 pt-2 backdrop-blur-xl lg:hidden"
         >
           <nav className="flex flex-col">
             {nav.map((item) => (
@@ -90,7 +90,7 @@ export function Nav() {
                 href={item.href}
                 onClick={() => setOpen(false)}
                 className={`border-b border-line/60 py-4 font-display text-lg ${
-                  isActive(item.href) ? "text-accent" : "text-bone"
+                  isActive(item.href) ? "text-accent" : "text-ink"
                 }`}
               >
                 {item.label}
@@ -99,7 +99,7 @@ export function Nav() {
             <a
               href={`tel:+30${practice.mobile}`}
               onClick={() => setOpen(false)}
-              className="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-accent px-5 py-3.5 font-display text-[15px] font-bold text-ink"
+              className="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-gold shadow-cta px-5 py-3.5 font-display text-[15px] font-bold text-ink"
             >
               <Phone size={17} weight="fill" />
               {ctaLabel}

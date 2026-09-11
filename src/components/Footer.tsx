@@ -4,24 +4,24 @@ import { nav, offices, practice, services } from "@/lib/content";
 
 export function Footer() {
   return (
-    <footer className="border-t border-line/60 bg-ink-2 pb-32 pt-16 lg:pb-16">
+    <footer className="border-t border-line/60 bg-paper-2 pb-32 pt-16 lg:pb-16">
       <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-12 px-5 md:grid-cols-[1.2fr_1fr_1fr] lg:gap-16 lg:px-10">
         <div>
           <Image src="/logo.png" alt="" width={1200} height={813} className="h-11 w-auto" />
-          <p className="mt-5 font-display text-[16px] font-bold tracking-tight text-bone">
+          <p className="mt-5 font-display text-[16px] font-bold tracking-tight text-ink">
             {practice.name}
           </p>
           <p className="mt-1 font-body text-[14.5px] text-muted">{practice.role}</p>
           <a
             href={`tel:+30${practice.mobile}`}
-            className="mt-3 inline-flex min-h-11 items-center font-body text-[15px] text-bone transition-colors hover:text-accent"
+            className="mt-3 inline-flex min-h-11 items-center font-body text-[15px] text-ink transition-colors hover:text-accent"
           >
             {practice.mobilePretty}
           </a>
         </div>
 
         <nav aria-label="Σελίδες">
-          <h2 className="font-display text-[14px] font-bold tracking-tight text-bone">
+          <h2 className="font-display text-[14px] font-bold tracking-tight text-ink">
             Σελίδες
           </h2>
           <ul className="mt-3 flex flex-col">
@@ -29,7 +29,7 @@ export function Footer() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="inline-flex min-h-11 items-center font-body text-[15px] text-muted transition-colors hover:text-bone"
+                  className="inline-flex min-h-11 items-center font-body text-[15px] text-muted transition-colors hover:text-ink"
                 >
                   {item.label}
                 </Link>
@@ -39,7 +39,7 @@ export function Footer() {
         </nav>
 
         <nav aria-label="Υπηρεσίες">
-          <h2 className="font-display text-[14px] font-bold tracking-tight text-bone">
+          <h2 className="font-display text-[14px] font-bold tracking-tight text-ink">
             Υπηρεσίες
           </h2>
           <ul className="mt-3 flex flex-col">
@@ -47,7 +47,7 @@ export function Footer() {
               <li key={service.slug}>
                 <Link
                   href={`/ypiresies/${service.slug}`}
-                  className="inline-flex min-h-11 items-center font-body text-[15px] text-muted transition-colors hover:text-bone"
+                  className="inline-flex min-h-11 items-center font-body text-[15px] text-muted transition-colors hover:text-ink"
                 >
                   {service.shortTitle}
                 </Link>

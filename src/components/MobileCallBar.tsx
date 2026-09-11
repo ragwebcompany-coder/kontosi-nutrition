@@ -27,12 +27,12 @@ export function MobileCallBar() {
           : { y: reduce ? 0 : 90, opacity: reduce ? 0 : 0, pointerEvents: "none" }
       }
       transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-line/70 bg-ink/90 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-50 border-t border-line/70 bg-paper/90 px-4 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl lg:hidden"
     >
       <a
         href={`tel:+30${practice.mobile}`}
         tabIndex={shown ? 0 : -1}
-        className="flex items-center justify-center gap-2.5 rounded-full bg-accent px-6 py-3.5 font-display text-[15.5px] font-bold text-ink active:scale-[0.98]"
+        className="flex items-center justify-center gap-2.5 rounded-full bg-gold shadow-cta px-6 py-3.5 font-display text-[15.5px] font-bold text-ink active:scale-[0.98]"
       >
         <Phone size={18} weight="fill" />
         {ctaLabel}

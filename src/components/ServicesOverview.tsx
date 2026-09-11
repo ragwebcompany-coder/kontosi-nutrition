@@ -16,11 +16,11 @@ export function ServicesOverview({
   showAllLink?: boolean;
 }) {
   return (
-    <section className="border-t border-line/60 bg-ink-2 py-24 lg:py-32">
+    <section className="border-t border-line/60 bg-paper-2 py-24 lg:py-32">
       <div className="mx-auto max-w-[1400px] px-5 lg:px-10">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <Reveal>
-            <h2 className="max-w-[22ch] font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-bone md:text-4xl lg:text-5xl">
+            <h2 className="max-w-[22ch] font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-ink md:text-4xl lg:text-5xl">
               {heading}
             </h2>
           </Reveal>
@@ -28,7 +28,7 @@ export function ServicesOverview({
           <Reveal delay={0.06}>
             <Link
               href="/ypiresies"
-              className="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 font-display text-[14px] font-semibold whitespace-nowrap text-bone transition-colors hover:border-accent/60"
+              className="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 font-display text-[14px] font-semibold whitespace-nowrap text-ink transition-colors hover:border-accent/60"
             >
               Όλες οι υπηρεσίες
               <ArrowUpRight size={16} />
@@ -47,7 +47,7 @@ export function ServicesOverview({
             <Reveal key={service.slug} delay={i * 0.06} className={wide ? "md:col-span-2" : undefined}>
               <Link
                 href={`/ypiresies/${service.slug}`}
-                className={`group grid h-full overflow-hidden rounded-[24px] border border-line bg-ink transition-colors hover:border-accent/50 ${
+                className={`group grid h-full overflow-hidden rounded-[24px] border border-line bg-card shadow-panel transition-colors hover:border-accent/50 ${
                   wide ? "md:grid-cols-2" : "grid-rows-[auto_1fr]"
                 }`}
               >
@@ -68,7 +68,7 @@ export function ServicesOverview({
                 )}
 
                 <div className="flex flex-1 flex-col justify-center p-7 lg:p-9">
-                  <h3 className="max-w-[20ch] font-display text-xl font-bold leading-snug tracking-tight text-bone md:text-2xl">
+                  <h3 className="max-w-[20ch] font-display text-xl font-bold leading-snug tracking-tight text-ink md:text-2xl">
                     {service.title}
                   </h3>
                   <p className="mt-4 max-w-[46ch] font-body text-[15px] leading-relaxed text-muted">
