@@ -4,7 +4,7 @@ import { nav, offices, practice, services } from "@/lib/content";
 
 export function Footer() {
   return (
-    <footer className="border-t border-line/60 bg-ink-2 py-16">
+    <footer className="border-t border-line/60 bg-ink-2 pb-32 pt-16 lg:pb-16">
       <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-12 px-5 md:grid-cols-[1.2fr_1fr_1fr] lg:gap-16 lg:px-10">
         <div>
           <Image src="/logo.png" alt="" width={1200} height={813} className="h-11 w-auto" />
@@ -14,7 +14,7 @@ export function Footer() {
           <p className="mt-1 font-body text-[14.5px] text-muted">{practice.role}</p>
           <a
             href={`tel:+30${practice.mobile}`}
-            className="mt-4 inline-block font-body text-[14.5px] text-bone transition-colors hover:text-accent"
+            className="mt-3 inline-flex min-h-11 items-center font-body text-[15px] text-bone transition-colors hover:text-accent"
           >
             {practice.mobilePretty}
           </a>
@@ -24,12 +24,12 @@ export function Footer() {
           <h2 className="font-display text-[14px] font-bold tracking-tight text-bone">
             Σελίδες
           </h2>
-          <ul className="mt-4 flex flex-col gap-2.5">
+          <ul className="mt-3 flex flex-col">
             {nav.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="font-body text-[14.5px] text-muted transition-colors hover:text-bone"
+                  className="inline-flex min-h-11 items-center font-body text-[15px] text-muted transition-colors hover:text-bone"
                 >
                   {item.label}
                 </Link>
@@ -42,12 +42,12 @@ export function Footer() {
           <h2 className="font-display text-[14px] font-bold tracking-tight text-bone">
             Υπηρεσίες
           </h2>
-          <ul className="mt-4 flex flex-col gap-2.5">
+          <ul className="mt-3 flex flex-col">
             {services.map((service) => (
               <li key={service.slug}>
                 <Link
                   href={`/ypiresies/${service.slug}`}
-                  className="font-body text-[14.5px] text-muted transition-colors hover:text-bone"
+                  className="inline-flex min-h-11 items-center font-body text-[15px] text-muted transition-colors hover:text-bone"
                 >
                   {service.shortTitle}
                 </Link>

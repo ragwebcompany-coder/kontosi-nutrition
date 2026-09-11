@@ -31,14 +31,14 @@ export function Contact() {
                 <div className="flex flex-col gap-4">
                   <a
                     href={`tel:+30${practice.mobile}`}
-                    className="flex items-center gap-4 border-t border-line pt-4 font-body text-[16px] text-bone transition-colors hover:text-accent"
+                    className="flex min-h-11 items-center gap-4 border-t border-line pt-4 font-body text-[16px] text-bone transition-colors hover:text-accent"
                   >
                     <DeviceMobile size={20} className="shrink-0 text-accent" />
                     {practice.mobilePretty}
                   </a>
                   <a
                     href={`mailto:${practice.email}`}
-                    className="flex items-center gap-4 border-t border-line pt-4 font-body text-[15px] break-all text-bone transition-colors hover:text-accent"
+                    className="flex min-h-11 items-center gap-4 border-t border-line pt-4 font-body text-[15px] break-all text-bone transition-colors hover:text-accent"
                   >
                     <EnvelopeSimple size={20} className="shrink-0 text-accent" />
                     {practice.email}
@@ -56,7 +56,7 @@ export function Contact() {
                       </p>
                       <a
                         href={`tel:+30${office.phone}`}
-                        className="mt-1 inline-block font-body text-[14.5px] text-bone transition-colors hover:text-accent"
+                        className="mt-1 inline-flex min-h-11 items-center font-body text-[15px] text-bone transition-colors hover:text-accent"
                       >
                         {office.phonePretty}
                       </a>

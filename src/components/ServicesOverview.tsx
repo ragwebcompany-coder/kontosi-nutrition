@@ -79,7 +79,7 @@ export function ServicesOverview({
                     {service.items.slice(0, 3).map((item) => (
                       <li
                         key={item.name}
-                        className="rounded-full border border-line px-3.5 py-1.5 font-body text-[12.5px] text-muted"
+                        className="rounded-full border border-line px-3.5 py-2 font-body text-[13.5px] text-muted"
                       >
                         {item.name}
                       </li>

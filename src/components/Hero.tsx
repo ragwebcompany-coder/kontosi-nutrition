@@ -42,7 +42,7 @@ export function Hero() {
           <motion.p
             {...rise}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="font-body text-[12px] uppercase tracking-[0.24em] text-accent"
+            className="font-body text-[12.5px] uppercase tracking-[0.22em] text-accent"
           >
             {practice.role}
           </motion.p>

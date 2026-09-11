@@ -29,7 +29,7 @@ export function Nav() {
       }`}
     >
       <div className="mx-auto flex h-[68px] max-w-[1400px] items-center justify-between gap-6 px-5 lg:px-10">
-        <Link href="/" className="flex items-center gap-3">
+        <Link href="/" className="flex min-h-11 items-center gap-3">
           <Image
             src="/logo.png"
             alt=""
@@ -70,7 +70,7 @@ export function Nav() {
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-label={open ? "Κλείσιμο μενού" : "Άνοιγμα μενού"}
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-line text-bone lg:hidden"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-bone lg:hidden"
         >
           {open ? <X size={18} /> : <List size={18} />}
         </button>

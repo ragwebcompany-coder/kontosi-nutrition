@@ -3,6 +3,7 @@ import { Manrope, Commissioner } from "next/font/google";
 import "./globals.css";
 import { Footer } from "@/components/Footer";
 import { Grain } from "@/components/Grain";
+import { MobileCallBar } from "@/components/MobileCallBar";
 import { Nav } from "@/components/Nav";
 import { offices, practice } from "@/lib/content";
 
@@ -72,6 +73,7 @@ export default function RootLayout({
         <Nav />
         <main>{children}</main>
         <Footer />
+        <MobileCallBar />
       </body>
     </html>
   );

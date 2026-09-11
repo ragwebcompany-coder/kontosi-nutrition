@@ -40,7 +40,7 @@ export default function ContactPage() {
                   </ul>
                   <a
                     href={`tel:+30${office.phone}`}
-                    className="mt-5 inline-block font-body text-[15px] text-bone transition-colors hover:text-accent"
+                    className="mt-4 inline-flex min-h-11 items-center font-body text-[15.5px] text-bone transition-colors hover:text-accent"
                   >
                     {office.phonePretty}
                   </a>

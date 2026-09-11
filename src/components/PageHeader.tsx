@@ -22,7 +22,7 @@ export function PageHeader({
       <div className="relative mx-auto max-w-[1400px] px-5 lg:px-10">
         {eyebrow && (
           <Reveal>
-            <p className="font-body text-[12px] uppercase tracking-[0.24em] text-accent">
+            <p className="font-body text-[12.5px] uppercase tracking-[0.22em] text-accent">
               {eyebrow}
             </p>
           </Reveal>

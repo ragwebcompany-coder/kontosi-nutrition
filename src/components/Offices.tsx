@@ -37,11 +37,11 @@ export function Offices() {
                       <MapPin size={18} className="mt-0.5 shrink-0 text-accent" />
                       {office.address}
                     </p>
-                    <p className="flex items-center gap-3">
+                    <p className="flex items-center gap-3 md:-my-2">
                       <Phone size={18} className="shrink-0 text-accent" />
                       <a
                         href={`tel:+30${office.phone}`}
-                        className="text-bone transition-colors hover:text-accent"
+                        className="inline-flex min-h-11 items-center text-bone transition-colors hover:text-accent"
                       >
                         {office.phonePretty}
                       </a>
