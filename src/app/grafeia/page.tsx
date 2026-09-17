@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { CtaBand } from "@/components/CtaBand";
 import { Offices } from "@/components/Offices";
 import { PageHeader } from "@/components/PageHeader";
+import { TyrnavosSpace } from "@/components/TyrnavosSpace";
 
 export const metadata: Metadata = {
   title: "Γραφεία σε Λάρισα και Τύρναβο",
@@ -18,6 +19,7 @@ export default function OfficesPage() {
         lead="Οι συνεδρίες γίνονται δια ζώσης. Κάθε γραφείο λειτουργεί σε συγκεκριμένες μέρες, οπότε το ραντεβού κλείνεται τηλεφωνικά ανάλογα με το πού σας εξυπηρετεί."
       />
       <Offices />
+      <TyrnavosSpace />
       <CtaBand
         title="Ποιο γραφείο σας εξυπηρετεί"
         body="Πείτε μου την πόλη και τι σας απασχολεί, και βρίσκουμε την πρώτη διαθέσιμη ώρα."

@@ -27,8 +27,9 @@ overrides the canonical host once a real domain exists.
 - `src/lib/content.ts` holds every business fact (addresses, phones, hours,
   services, credentials). Edit there, never inside components.
 - `public/photos/` are the client's own photos, resized and re-encoded from the
-  intake folder. `public/logo.png` is the client logo with the background keyed
-  out by `tools/prepare-logo.py`.
+  intake folder. The `tyrnavos-*.jpg` set came later (2026-09-17) and is
+  colour-balanced and cropped by `tools/prepare-photos.py`. `public/logo.png` is
+  the client logo with the background keyed out by `tools/prepare-logo.py`.
 - `src/app/icon.png` and `apple-icon.png` are generated from the logo.
 
 ## Design lock

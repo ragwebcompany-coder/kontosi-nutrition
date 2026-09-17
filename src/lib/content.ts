@@ -167,7 +167,8 @@ export type Office = {
   phonePretty: string;
   hours: string[];
   mapQuery: string;
-  photo: { src: string; alt: string };
+  /** objectPosition τρέχει στο 4:3 κάδρο της κάρτας, όταν το κέντρο δεν είναι το θέμα. */
+  photo: { src: string; alt: string; objectPosition?: string };
 };
 
 export const offices: Office[] = [
@@ -192,7 +193,30 @@ export const offices: Office[] = [
     phonePretty: "24920 22013",
     hours: ["Δευτέρα, απόγευμα", "Πέμπτη, πρωί"],
     mapQuery: "Ελευθερίας 17, Τύρναβος",
-    photo: { src: "/photos/office-desk.jpg", alt: "Το γραφείο συνεδριών στον Τύρναβο" },
+    photo: {
+      src: "/photos/tyrnavos-desk.jpg",
+      alt: "Το γραφείο συνεδριών στον Τύρναβο, με το γραφείο και τα καθίσματα επισκεπτών",
+      objectPosition: "50% 42%",
+    },
+  },
+];
+
+/** Ο χώρος του Τυρνάβου, από τις φωτογραφίες που έστειλε η ίδια. */
+export const tyrnavosGallery = [
+  {
+    src: "/photos/tyrnavos-equipment.jpg",
+    alt: "Αναστημόμετρο και λιπομετρητής Tanita στο γραφείο του Τυρνάβου",
+    caption: "Ο εξοπλισμός μέτρησης",
+  },
+  {
+    src: "/photos/tyrnavos-waiting.jpg",
+    alt: "Η γωνιά αναμονής με δύο καθίσματα και τραπεζάκι",
+    caption: "Η γωνιά αναμονής",
+  },
+  {
+    src: "/photos/tyrnavos-lounge.jpg",
+    alt: "Ο καθιστικός χώρος υποδοχής με καναπέ και φωτιστικό δαπέδου",
+    caption: "Η υποδοχή",
   },
 ];
 

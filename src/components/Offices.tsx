@@ -23,6 +23,7 @@ export function Offices() {
                     alt={office.photo.alt}
                     fill
                     sizes="(max-width: 768px) 100vw, 44vw"
+                    style={{ objectPosition: office.photo.objectPosition }}
                     className="object-cover object-center"
                   />
                 </div>
