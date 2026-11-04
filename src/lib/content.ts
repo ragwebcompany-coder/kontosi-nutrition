@@ -260,6 +260,7 @@ export const nav = [
   { label: "Η Μαριαλένα", href: "/viografiko" },
   { label: "Υπηρεσίες", href: "/ypiresies" },
   { label: "Γραφεία", href: "/grafeia" },
+  { label: "Άρθρα", href: "/arthra" },
   { label: "Επικοινωνία", href: "/epikoinonia" },
 ];
 
