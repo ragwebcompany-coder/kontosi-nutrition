@@ -14,7 +14,7 @@ export type Block =
   | { type: "h2"; text: string }
   | { type: "ul"; items: RichText[] }
   | { type: "img"; src: string; alt: string | null; caption: string | null }
-  | { type: "table"; rows: string[][] }
+  | { type: "table"; head: string[] | null; rows: string[][]; rowHeaders: boolean }
   | { type: "link"; text: string; href: string };
 
 export type Article = {
@@ -30,6 +30,8 @@ export type Article = {
 export const categories = [
   { id: "nefriki-noso", label: "Νεφρική νόσος" },
   { id: "nosimata", label: "Χρόνια νοσήματα" },
+  { id: "varos", label: "Βάρος και παχυσαρκία" },
+  { id: "paidia", label: "Παιδιά και έφηβοι" },
   { id: "trofima", label: "Τρόφιμα" },
   { id: "syntages", label: "Συνταγές" },
 ] as const;

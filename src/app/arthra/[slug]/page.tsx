@@ -109,29 +109,50 @@ function BlockView({ block, title }: { block: Block; title: string }) {
       );
     }
     case "table": {
-      const [head, ...rows] = block.rows;
+      const narrow = (block.head ?? block.rows[0]).length <= 2;
       return (
-        <div className="mt-8 overflow-x-auto rounded-[24px] border border-line/70 bg-card shadow-panel">
-          <table className="w-full min-w-[520px] border-collapse text-left font-body text-[15px]">
-            <thead>
-              <tr className="bg-mint">
-                {head.map((cell, i) => (
-                  <th key={i} className="px-5 py-3.5 font-display text-[14px] font-bold text-ink">
-                    {cell}
-                  </th>
-                ))}
-              </tr>
-            </thead>
+        <div
+          className={`mt-8 overflow-x-auto rounded-[24px] border border-line/70 bg-card shadow-panel ${
+            narrow ? "max-w-[420px]" : ""
+          }`}
+        >
+          <table
+            className={`w-full border-collapse text-left font-body text-[15px] ${
+              narrow ? "" : "min-w-[520px]"
+            }`}
+          >
+            {block.head && (
+              <thead>
+                <tr className="bg-mint">
+                  {block.head.map((cell, i) => (
+                    <th
+                      key={i}
+                      scope="col"
+                      className="px-5 py-3.5 align-bottom font-display text-[14px] font-bold text-ink"
+                    >
+                      {cell}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+            )}
             <tbody>
-              {rows.map((row, r) => (
-                <tr key={r} className="border-t border-line/70 align-top">
+              {block.rows.map((row, r) => (
+                <tr key={r} className={`align-top ${r || block.head ? "border-t border-line/70" : ""}`}>
                   {row.map((cell, i) =>
-                    i === 0 ? (
-                      <th key={i} scope="row" className="px-5 py-4 font-display text-[14px] font-bold text-accent">
+                    i === 0 && block.rowHeaders ? (
+                      <th
+                        key={i}
+                        scope="row"
+                        className="px-5 py-4 font-display text-[14px] font-bold text-accent"
+                      >
                         {cell}
                       </th>
                     ) : (
-                      <td key={i} className="whitespace-pre-line px-5 py-4 leading-relaxed text-ink/85">
+                      <td
+                        key={i}
+                        className="whitespace-pre-line px-5 py-4 leading-relaxed text-ink/85"
+                      >
                         {cell}
                       </td>
                     ),
@@ -154,6 +175,11 @@ export default async function ArticlePage({
   const { slug } = await params;
   const article = articles.find((a) => a.slug === slug);
   if (!article) notFound();
+
+  // co-authored texts carry their own byline line in the body
+  const hasByline = article.body.some(
+    (b) => b.type === "p" && typeof b.content === "string" && b.content.startsWith("Το άρθρο γράφτηκε από"),
+  );
 
   const related = articles
     .filter((a) => a.slug !== article.slug && a.category === article.category)
@@ -198,7 +224,8 @@ export default async function ArticlePage({
 
           <p className="mt-12 border-t border-line pt-6 font-body text-[14.5px] leading-relaxed text-muted">
             Το κείμενο είναι ενημερωτικό και δεν αντικαθιστά την εξατομικευμένη
-            διατροφική ή ιατρική συμβουλή. Συγγραφή: {practice.name}, {practice.role}.
+            διατροφική ή ιατρική συμβουλή.
+            {!hasByline && ` Συγγραφή: ${practice.name}, ${practice.role}.`}
           </p>
 
           {article.references.length > 0 && (
