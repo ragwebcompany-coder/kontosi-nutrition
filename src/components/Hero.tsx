@@ -25,6 +25,12 @@ export function Hero() {
     initial: reduce ? false : { opacity: 0, y: 22 },
     animate: { opacity: 1, y: 0 },
   };
+  // The h1 and lead are the LCP candidates: they move in but are never invisible,
+  // so the browser can paint them before JavaScript loads.
+  const lift = {
+    initial: reduce ? false : { y: 22 },
+    animate: { y: 0 },
+  };
 
   return (
     <section
@@ -48,7 +54,7 @@ export function Hero() {
           </motion.p>
 
           <motion.h1
-            {...rise}
+            {...lift}
             transition={{ duration: 0.8, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
             className="mt-6 max-w-[16ch] font-display text-[2.4rem] font-extrabold leading-[1.06] tracking-tight text-ink md:text-5xl lg:text-[3.4rem]"
           >
@@ -56,7 +62,7 @@ export function Hero() {
           </motion.h1>
 
           <motion.p
-            {...rise}
+            {...lift}
             transition={{ duration: 0.8, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
             className="mt-6 max-w-[46ch] font-body text-[16px] leading-relaxed text-muted md:text-[17px]"
           >
@@ -88,8 +94,8 @@ export function Hero() {
         </div>
 
         <motion.div
-          initial={reduce ? false : { opacity: 0, scale: 1.04 }}
-          animate={{ opacity: 1, scale: 1 }}
+          initial={reduce ? false : { scale: 1.04 }}
+          animate={{ scale: 1 }}
           transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
           className="relative aspect-[4/5] w-full overflow-hidden rounded-[24px] shadow-panel ring-1 ring-line lg:aspect-[3/4] lg:h-[76vh]"
         >
@@ -98,7 +104,7 @@ export function Hero() {
             className="absolute inset-0"
           >
             <Image
-              src="/photos/portrait-desk.jpg"
+              src="/photos/portrait-desk.webp"
               alt={`Η ${practice.name} στο διαιτολογικό της γραφείο`}
               fill
               priority
