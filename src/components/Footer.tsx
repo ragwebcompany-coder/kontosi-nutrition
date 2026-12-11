@@ -5,7 +5,7 @@ import { nav, offices, practice, services } from "@/lib/content";
 export function Footer() {
   return (
     <footer className="border-t border-line/60 bg-paper-2 pb-32 pt-16 lg:pb-16">
-      <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-12 px-5 md:grid-cols-[1.2fr_1fr_1fr] lg:gap-16 lg:px-10">
+      <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-12 px-5 md:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1fr] lg:gap-16 lg:px-10">
         <div>
           <Image src="/logo.png" alt="" width={1200} height={813} className="h-11 w-auto" />
           <p className="mt-5 font-display text-[16px] font-bold tracking-tight text-ink">
@@ -26,6 +26,28 @@ export function Footer() {
           </h2>
           <ul className="mt-3 flex flex-col">
             {nav.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="inline-flex min-h-11 items-center font-body text-[15px] text-muted transition-colors hover:text-ink"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav aria-label="Γραφεία">
+          <h2 className="font-display text-[14px] font-bold tracking-tight text-ink">
+            Γραφεία
+          </h2>
+          <ul className="mt-3 flex flex-col">
+            {[
+              { label: "Διαιτολόγος Λάρισα", href: "/diaitologos-larisa" },
+              { label: "Διαιτολόγος Τύρναβος", href: "/diaitologos-tyrnavos" },
+              { label: "Γύρω περιοχές", href: "/perioxes" },
+            ].map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}

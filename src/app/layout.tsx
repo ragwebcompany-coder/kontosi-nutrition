@@ -5,7 +5,9 @@ import { Footer } from "@/components/Footer";
 import { Grain } from "@/components/Grain";
 import { MobileCallBar } from "@/components/MobileCallBar";
 import { Nav } from "@/components/Nav";
-import { offices, practice } from "@/lib/content";
+import { JsonLd } from "@/components/JsonLd";
+import { practice } from "@/lib/content";
+import { baseGraph, defaultImage, officeMeta, siteUrl } from "@/lib/seo";
 
 const manrope = Manrope({
   subsets: ["greek", "latin"],
@@ -19,44 +21,45 @@ const commissioner = Commissioner({
   display: "swap",
 });
 
-export const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://marialenakontosidiet.gr";
+export { siteUrl } from "@/lib/seo";
 
 const description =
-  "Διαιτολογικά γραφεία σε Λάρισα και Τύρναβο. Κλινική διατροφή με εξειδίκευση (MSc) στη νεφρολογική φροντίδα, μεταβολικά νοσήματα, διαχείριση βάρους και διατροφή στα στάδια της ζωής.";
+  "Διαιτολόγος - Διατροφολόγος σε Λάρισα και Τύρναβο. Κλινική διατροφή με MSc στη νεφρολογική φροντίδα, διαβήτης, απώλεια βάρους, λιπομέτρηση. Ραντεβού τηλεφωνικά.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${practice.name} | ${practice.role} σε Λάρισα και Τύρναβο`,
+    default: `Διαιτολόγος Λάρισα & Τύρναβος | ${practice.name}`,
     template: `%s | ${practice.name}`,
   },
   description,
+  applicationName: practice.name,
+  authors: [{ name: practice.name, url: `${siteUrl}/viografiko/` }],
   openGraph: {
-    title: `${practice.name} | ${practice.role}`,
+    title: `Διαιτολόγος Λάρισα & Τύρναβος | ${practice.name}`,
     description,
     locale: "el_GR",
     type: "website",
+    siteName: practice.name,
+    images: [{ ...defaultImage, url: `${siteUrl}${defaultImage.url}` }],
   },
-  robots: { index: true, follow: true },
-};
-
-const structuredData = {
-  "@context": "https://schema.org",
-  "@type": "Nutritionist",
-  name: practice.name,
-  jobTitle: practice.role,
-  url: siteUrl,
-  telephone: `+30${practice.mobile}`,
-  email: practice.email,
-  areaServed: ["Λάρισα", "Τύρναβος"],
-  address: offices.map((office) => ({
-    "@type": "PostalAddress",
-    streetAddress: office.address,
-    addressLocality: office.city,
-    addressCountry: "GR",
-    telephone: `+30${office.phone}`,
-  })),
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  other: {
+    "geo.region": "GR-42",
+    "geo.placename": "Λάρισα",
+    "geo.position": `${officeMeta["Λάρισα"].lat};${officeMeta["Λάρισα"].lng}`,
+    ICBM: `${officeMeta["Λάρισα"].lat}, ${officeMeta["Λάρισα"].lng}`,
+  },
 };
 
 export default function RootLayout({
@@ -65,10 +68,7 @@ export default function RootLayout({
   return (
     <html lang="el" className={`${manrope.variable} ${commissioner.variable}`}>
       <body>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-        />
+        <JsonLd data={baseGraph()} />
         <Grain />
         <Nav />
         <main>{children}</main>

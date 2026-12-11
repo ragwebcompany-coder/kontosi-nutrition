@@ -5,17 +5,40 @@ import { CtaBand } from "@/components/CtaBand";
 import { PageHeader } from "@/components/PageHeader";
 import { Reveal } from "@/components/Reveal";
 import { articles, categories } from "@/lib/articles";
+import { JsonLd } from "@/components/JsonLd";
+import { abs, ids, pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Άρθρα και συνταγές",
+export const metadata: Metadata = pageMeta({
+  title: "Άρθρα διατροφής και συνταγές",
   description:
-    "Άρθρα για τη διατροφή στη χρόνια νεφρική νόσο, στον διαβήτη, στην υπέρταση και σε άλλα χρόνια νοσήματα, για το βάρος, για παιδιά και εφήβους, για τρόφιμα της μεσογειακής διατροφής, και θρεπτικές συνταγές.",
-};
+    "Άρθρα διαιτολόγου για τη χρόνια νεφρική νόσο, τον διαβήτη, την υπέρταση, το βάρος, τη διατροφή παιδιών και εφήβων, και θρεπτικές συνταγές.",
+  path: "/arthra/",
+});
 
 export default function ArticlesPage() {
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: "Άρθρα και συνταγές",
+          url: abs("/arthra/"),
+          inLanguage: "el",
+          author: { "@id": ids.person },
+          mainEntity: {
+            "@type": "ItemList",
+            itemListElement: articles.map((a, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              name: a.title,
+              url: abs(`/arthra/${a.slug}/`),
+            })),
+          },
+        }}
+      />
       <PageHeader
+        crumbs={[{ name: "Άρθρα", path: "/arthra/" }]}
         eyebrow="Άρθρα"
         title="Άρθρα και συνταγές"
         lead="Κείμενα για τη διατροφή στη νεφρική νόσο και σε άλλα χρόνια νοσήματα, για το βάρος, για παιδιά και εφήβους, για τρόφιμα που αξίζει να γνωρίζουμε καλύτερα, και απλές, θρεπτικές συνταγές."

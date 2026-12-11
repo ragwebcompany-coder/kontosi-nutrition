@@ -3,6 +3,9 @@ import { nav } from "@/lib/content";
 
 export default function NotFound() {
   return (
+    <>
+    <title>Η σελίδα δεν βρέθηκε | Μαριαλένα Κοντόση</title>
+    <meta name="robots" content="noindex, follow" />
     <section className="flex min-h-[70dvh] items-center bg-paper px-5 pt-32 pb-24 lg:px-10">
       <div className="mx-auto w-full max-w-[1400px]">
         <h1 className="max-w-[18ch] font-display text-3xl font-extrabold leading-[1.1] tracking-tight text-ink md:text-5xl">
@@ -30,5 +33,6 @@ export default function NotFound() {
         </nav>
       </div>
     </section>
+    </>
   );
 }

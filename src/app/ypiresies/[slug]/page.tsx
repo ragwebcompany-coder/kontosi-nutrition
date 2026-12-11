@@ -7,7 +7,12 @@ import { CtaBand } from "@/components/CtaBand";
 import { PageHeader } from "@/components/PageHeader";
 import { ProcessSteps } from "@/components/ProcessSteps";
 import { Reveal } from "@/components/Reveal";
-import { services } from "@/lib/content";
+import { FaqList } from "@/components/FaqList";
+import { JsonLd } from "@/components/JsonLd";
+import { articles } from "@/lib/articles";
+import { offices, services } from "@/lib/content";
+import { serviceFaq } from "@/lib/faq";
+import { abs, ids, pageMeta } from "@/lib/seo";
 
 export function generateStaticParams() {
   return services.map((service) => ({ slug: service.slug }));
@@ -21,10 +26,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const service = services.find((s) => s.slug === slug);
   if (!service) return {};
-  return {
-    title: service.title,
-    description: `${service.lead} ${service.intro}`.slice(0, 180),
-  };
+  return pageMeta({
+    title: service.seoTitle,
+    description: service.seoDescription,
+    path: `/ypiresies/${service.slug}/`,
+    image: service.photo && { url: service.photo.src, alt: service.photo.alt },
+  });
 }
 
 export default async function ServicePage({
@@ -37,10 +44,45 @@ export default async function ServicePage({
   if (!service) notFound();
 
   const others = services.filter((s) => s.slug !== service.slug);
+  const path = `/ypiresies/${service.slug}/`;
+  const faq = serviceFaq[service.slug] ?? [];
+  const related = articles.filter((a) =>
+    (service.articleCategories as string[]).includes(a.category),
+  );
+
+  const pageLd = {
+    "@context": "https://schema.org",
+    "@type": "MedicalWebPage",
+    "@id": abs(path),
+    url: abs(path),
+    name: service.title,
+    description: service.seoDescription,
+    inLanguage: "el",
+    author: { "@id": ids.person },
+    reviewedBy: { "@id": ids.person },
+    about: service.items.map((item) => ({ "@type": "MedicalTherapy", name: item.name })),
+    provider: offices.map((o) => ({ "@id": ids.office(o.city === "Λάρισα" ? "larisa" : "tyrnavos") })),
+    ...(service.photo ? { primaryImageOfPage: abs(service.photo.src) } : {}),
+    hasPart: [
+      "Τι περιλαμβάνει",
+      "Πώς δουλεύουμε στη συνεδρία",
+      ...(related.length ? ["Σχετικά άρθρα"] : []),
+      ...(faq.length ? ["Συχνές ερωτήσεις"] : []),
+    ].map((name, i) => ({ "@type": "WebPageElement", name, position: i + 1 })),
+  };
 
   return (
     <>
-      <PageHeader eyebrow="Υπηρεσίες" title={service.title} lead={service.lead} />
+      <JsonLd data={pageLd} />
+      <PageHeader
+        crumbs={[
+          { name: "Υπηρεσίες", path: "/ypiresies/" },
+          { name: service.shortTitle, path },
+        ]}
+        eyebrow="Υπηρεσίες · Λάρισα & Τύρναβος"
+        title={service.title}
+        lead={service.lead}
+      />
 
       <section className="bg-paper py-20 lg:py-28">
         <div className="mx-auto max-w-[1400px] px-5 lg:px-10">
@@ -89,6 +131,31 @@ export default async function ServicePage({
       </section>
 
       <ProcessSteps heading="Πώς δουλεύουμε στη συνεδρία" />
+
+      {related.length > 0 && (
+        <section className="border-t border-line/60 bg-paper py-20 lg:py-24">
+          <div className="mx-auto max-w-[1400px] px-5 lg:px-10">
+            <h2 className="font-display text-2xl font-extrabold tracking-tight text-ink md:text-3xl">
+              Σχετικά άρθρα
+            </h2>
+            <ul className="mt-8 grid grid-cols-1 gap-x-12 md:grid-cols-2">
+              {related.map((a) => (
+                <li key={a.slug} className="border-t border-line">
+                  <Link
+                    href={`/arthra/${a.slug}`}
+                    className="flex min-h-14 items-center justify-between gap-4 py-4 font-body text-[16px] text-ink transition-colors hover:text-accent"
+                  >
+                    {a.title}
+                    <ArrowUpRight size={16} className="shrink-0 text-accent" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      <FaqList items={faq} path={path} />
 
       <section className="border-t border-line/60 bg-paper-2 py-20 lg:py-24">
         <div className="mx-auto max-w-[1400px] px-5 lg:px-10">

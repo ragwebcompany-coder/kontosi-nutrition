@@ -44,7 +44,7 @@ export function Hero() {
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             className="font-body text-[12.5px] uppercase tracking-[0.22em] text-accent"
           >
-            {practice.role}
+            {practice.name} · {practice.role}
           </motion.p>
 
           <motion.h1
@@ -52,7 +52,7 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
             className="mt-6 max-w-[16ch] font-display text-[2.4rem] font-extrabold leading-[1.06] tracking-tight text-ink md:text-5xl lg:text-[3.4rem]"
           >
-            Διατροφή σχεδιασμένη στην κλινική σας εικόνα
+            Διαιτολόγος στη Λάρισα και τον Τύρναβο
           </motion.h1>
 
           <motion.p
@@ -60,8 +60,9 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
             className="mt-6 max-w-[46ch] font-body text-[16px] leading-relaxed text-muted md:text-[17px]"
           >
-            Διαιτολογικά γραφεία σε Λάρισα και Τύρναβο, με εξειδίκευση (MSc) στη
-            νεφρολογική φροντίδα, στα μεταβολικά νοσήματα και στη διαχείριση βάρους.
+            Διατροφή σχεδιασμένη στην κλινική σας εικόνα. Διαιτολογικά γραφεία σε Λάρισα
+            και Τύρναβο, με εξειδίκευση (MSc) στη νεφρολογική φροντίδα, στα μεταβολικά
+            νοσήματα και στη διαχείριση βάρους.
           </motion.p>
 
           <motion.div

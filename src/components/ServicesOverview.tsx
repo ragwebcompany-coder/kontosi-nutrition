@@ -6,10 +6,10 @@ import { services } from "@/lib/content";
 
 /**
  * Overview grid. The two pillars that have a photo take the wide cells, so the
- * grid has rhythm instead of four identical tiles.
+ * grid has rhythm instead of identical tiles.
  */
 export function ServicesOverview({
-  heading = "Τέσσερις τομείς, ένα εξατομικευμένο πλάνο",
+  heading = "Πέντε τομείς, ένα εξατομικευμένο πλάνο",
   showAllLink = true,
 }: {
   heading?: string;
@@ -39,10 +39,11 @@ export function ServicesOverview({
 
         <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2">
           {services.map((service, i) => {
-            // First and last pillars take a full row, so the grid reads
-            // wide, pair, wide instead of four identical tiles.
-            const wide = i === 0 || i === services.length - 1;
-            const photoLast = i === services.length - 1;
+            // The first pillar takes a full row (and the last one too when the
+            // count is even), so the rest always pair up without a gap.
+            const last = i === services.length - 1;
+            const wide = i === 0 || (services.length % 2 === 0 && last);
+            const photoLast = wide && last && i !== 0;
             return (
             <Reveal key={service.slug} delay={i * 0.06} className={wide ? "md:col-span-2" : undefined}>
               <Link

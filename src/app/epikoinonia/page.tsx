@@ -1,19 +1,32 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
+import { abs, ids, pageMeta } from "@/lib/seo";
 import { Contact } from "@/components/Contact";
 import { PageHeader } from "@/components/PageHeader";
 import { offices } from "@/lib/content";
 import { Reveal } from "@/components/Reveal";
 
-export const metadata: Metadata = {
-  title: "Επικοινωνία",
+export const metadata: Metadata = pageMeta({
+  title: "Επικοινωνία & ραντεβού διαιτολόγου",
   description:
-    "Τηλέφωνα, email και διευθύνσεις για τα διαιτολογικά γραφεία σε Λάρισα και Τύρναβο. Τα ραντεβού κλείνονται τηλεφωνικά.",
-};
+    "Ραντεβού τηλεφωνικά στο 698 238 6784, στο γραφείο Λάρισας 2410 252288 ή στο γραφείο Τυρνάβου 24920 22013. Διευθύνσεις, email και μέρες λειτουργίας.",
+  path: "/epikoinonia/",
+});
 
 export default function ContactPage() {
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ContactPage",
+          url: abs("/epikoinonia/"),
+          inLanguage: "el",
+          mainEntity: { "@id": ids.person },
+        }}
+      />
       <PageHeader
+        crumbs={[{ name: "Επικοινωνία", path: "/epikoinonia/" }]}
         eyebrow="Επικοινωνία"
         title="Κλείστε το ραντεβού σας"
         lead="Τα ραντεβού κλείνονται τηλεφωνικά. Πείτε μου τι σας απασχολεί και ποιο γραφείο σας εξυπηρετεί."

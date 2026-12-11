@@ -17,10 +17,22 @@ Next.js 16 (App Router, fully static) + Tailwind v4 + Motion. Greek-only UI.
 | `/ypiresies/[slug]` | One pillar: intro, everything it covers, the session flow |
 | `/grafeia` | Both offices with addresses, phones, hours and map links |
 | `/epikoinonia` | Phone, email, addresses and the opening hours per office |
+| `/diaitologos-larisa`, `/diaitologos-tyrnavos` | One local page per real office (`src/app/[area]`, data in `src/lib/areas.ts`) |
+| `/perioxes` | Nearby towns with the closest office and straight-line distance |
 
 `sitemap.xml` and `robots.txt` are generated from the same route list, so a new
 service in `content.ts` shows up in both without extra work. `NEXT_PUBLIC_SITE_URL`
 overrides the canonical host once a real domain exists.
+
+## SEO
+
+- `src/lib/seo.ts`: canonical host, `pageMeta()` for every page, the JSON-LD
+  graph (Person + one MedicalBusiness per office + WebSite).
+- `src/lib/faq.ts`: visible FAQ and FAQPage come from the same list.
+- `sitemap.ts`: bump `SITE_UPDATED` when the text changes.
+- `public/googlef2a2b41062114684.html`: Search Console verification
+  (info@astramarketing.gr). Do not delete.
+- Check before every push: `python3 ~/.claude/skills/seo-geo-playbook/scripts/seo_audit.py out` → 0 errors.
 
 ## Where things live
 

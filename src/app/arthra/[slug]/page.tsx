@@ -6,8 +6,8 @@ import { ArrowLeft, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { CtaBand } from "@/components/CtaBand";
 import { PageHeader } from "@/components/PageHeader";
 import { articles, categoryLabel, type Block, type RichText } from "@/lib/articles";
-import { practice } from "@/lib/content";
-import { siteUrl } from "../../layout";
+import { practice, services } from "@/lib/content";
+import { abs, clip, ids, pageMeta } from "@/lib/seo";
 import imageSizes from "@/lib/article-image-sizes.json";
 
 export function generateStaticParams() {
@@ -22,12 +22,21 @@ export async function generateMetadata({
   const { slug } = await params;
   const article = articles.find((a) => a.slug === slug);
   if (!article) return {};
-  return {
+  return pageMeta({
     title: article.title,
-    description: article.excerpt.slice(0, 180),
-    alternates: { canonical: `/arthra/${article.slug}/` },
-    openGraph: { type: "article", title: article.title, description: article.excerpt },
-  };
+    description: article.excerpt,
+    path: `/arthra/${article.slug}/`,
+    type: "article",
+    image: articleImage(article),
+  });
+}
+
+/** First picture in the text, if any, for the share card and the schema. */
+function articleImage(article: (typeof articles)[number]) {
+  const img = article.body.find((b) => b.type === "img");
+  if (!img || img.type !== "img") return undefined;
+  const size = (imageSizes as Record<string, number[]>)[img.src];
+  return { url: `/arthra/${img.src}`, width: size?.[0], height: size?.[1], alt: img.alt ?? article.title };
 }
 
 function Rich({ content }: { content: RichText }) {
@@ -185,14 +194,22 @@ export default async function ArticlePage({
     .filter((a) => a.slug !== article.slug && a.category === article.category)
     .slice(0, 3);
 
+  const service = services.find((s) => s.articleCategories.includes(article.category));
+  const image = articleImage(article);
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: article.title,
-    description: article.excerpt,
+    headline: article.title.slice(0, 110),
+    description: clip(article.excerpt, 300),
     inLanguage: "el",
-    mainEntityOfPage: `${siteUrl}/arthra/${article.slug}/`,
-    author: { "@type": "Person", name: practice.name, jobTitle: practice.role },
+    url: abs(`/arthra/${article.slug}/`),
+    mainEntityOfPage: abs(`/arthra/${article.slug}/`),
+    articleSection: categoryLabel(article.category),
+    author: { "@id": ids.person },
+    publisher: { "@id": ids.person },
+    image: abs(image?.url ?? "/og.jpg"),
+    ...(article.references.length ? { citation: article.references.slice(0, 20) } : {}),
   };
 
   return (
@@ -202,6 +219,10 @@ export default async function ArticlePage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <PageHeader
+        crumbs={[
+          { name: "Άρθρα", path: "/arthra/" },
+          { name: article.title, path: `/arthra/${article.slug}/` },
+        ]}
         eyebrow={`${categoryLabel(article.category)} · ${article.minutes}′ ανάγνωση`}
         title={article.title}
       />
@@ -225,8 +246,29 @@ export default async function ArticlePage({
           <p className="mt-12 border-t border-line pt-6 font-body text-[14.5px] leading-relaxed text-muted">
             Το κείμενο είναι ενημερωτικό και δεν αντικαθιστά την εξατομικευμένη
             διατροφική ή ιατρική συμβουλή.
-            {!hasByline && ` Συγγραφή: ${practice.name}, ${practice.role}.`}
+            {!hasByline && (
+              <>
+                {" "}Συγγραφή:{" "}
+                <Link href="/viografiko" className="text-ink underline-offset-4 hover:underline">
+                  {practice.name}
+                </Link>
+                , {practice.role}, MSc Νεφρολογική Φροντίδα.
+              </>
+            )}
           </p>
+
+          {service && (
+            <p className="mt-6 font-body text-[15px] leading-relaxed text-muted">
+              Σχετική υπηρεσία:{" "}
+              <Link
+                href={`/ypiresies/${service.slug}`}
+                className="font-semibold text-accent underline-offset-4 hover:underline"
+              >
+                {service.title}
+              </Link>
+              , στα γραφεία Λάρισας και Τυρνάβου.
+            </p>
+          )}
 
           {article.references.length > 0 && (
             <details className="group mt-8 rounded-[24px] border border-line/70 bg-paper-2 px-6 py-2">

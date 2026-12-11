@@ -1,21 +1,36 @@
 import Image from "next/image";
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
+import { abs, ids, pageMeta } from "@/lib/seo";
 import { Affiliations } from "@/components/Affiliations";
 import { CtaBand } from "@/components/CtaBand";
 import { PageHeader } from "@/components/PageHeader";
 import { Reveal } from "@/components/Reveal";
 import { credentials, practice } from "@/lib/content";
 
-export const metadata: Metadata = {
-  title: "Σπουδές και εξειδίκευση",
+export const metadata: Metadata = pageMeta({
+  title: "Μαριαλένα Κοντόση, Διαιτολόγος MSc: Βιογραφικό",
   description:
-    "Μεταπτυχιακό στη Νεφρολογική Φροντίδα (MSc), πιστοποίηση ΕΠΠΑΙΚ της ΑΣΠΑΙΤΕ και πτυχίο Διατροφής & Διαιτολογίας. Το υπόβαθρο πίσω από τα διαιτολογικά γραφεία σε Λάρισα και Τύρναβο.",
-};
+    "Η Μαριαλένα Κοντόση είναι Διαιτολόγος - Διατροφολόγος με MSc στη Νεφρολογική Φροντίδα, πτυχίο Διατροφής & Διαιτολογίας και ΕΠΠΑΙΚ. Γραφεία σε Λάρισα και Τύρναβο.",
+  path: "/viografiko/",
+  type: "profile",
+  image: { url: "/photos/portrait-consultation.jpg", alt: "Η Μαριαλένα Κοντόση στο γραφείο της" },
+});
 
 export default function BioPage() {
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ProfilePage",
+          url: abs("/viografiko/"),
+          inLanguage: "el",
+          mainEntity: { "@id": ids.person },
+        }}
+      />
       <PageHeader
+        crumbs={[{ name: "Η Μαριαλένα", path: "/viografiko/" }]}
         eyebrow="Η Μαριαλένα"
         title="Σπουδές, εξειδίκευση και το πώς δουλεύω"
         lead="Κλινική διατροφή με μεταπτυχιακή εξειδίκευση στη νεφρολογική φροντίδα, και παιδαγωγική κατάρτιση που αλλάζει τον τρόπο με τον οποίο γίνεται η συμβουλευτική μέσα στη συνεδρία."
