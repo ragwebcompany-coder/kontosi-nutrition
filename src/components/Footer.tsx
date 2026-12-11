@@ -87,12 +87,12 @@ export function Footer() {
           {offices.map((o) => `${o.city}, ${o.address}`).join(" · ")}
         </p>
         <a
-          href="https://clinicbrain.gr/?utm_source=client-site&utm_medium=footer&utm_campaign=made-by"
+          href="https://astramarketing.gr/?utm_source=client-site&utm_medium=footer&utm_campaign=made-by"
           target="_blank"
           rel="noopener"
           className="whitespace-nowrap font-body text-[12.5px] text-muted opacity-70 transition-opacity hover:underline hover:opacity-100 focus-visible:opacity-100"
         >
-          Made by <strong>CLINICBRAIN</strong> <span aria-hidden="true">↗</span>
+          Made by <strong>astra</strong> <span aria-hidden="true">↗</span>
         </a>
       </div>
     </footer>
