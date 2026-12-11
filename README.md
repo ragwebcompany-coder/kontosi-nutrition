@@ -49,7 +49,7 @@ overrides the canonical host once a real domain exists.
 
 ## Still missing from the client
 
-- No domain yet, so the site runs on its Vercel URL.
+- Domain: marialenakontosidiet.gr (Papaki DNS), served by GitHub Pages.
 - No online booking (the form said no), so every call to action is a phone call.
 - No social profiles, no Google Business listing, no testimonials, no brand
   colours beyond the logo, no video.
@@ -58,6 +58,6 @@ overrides the canonical host once a real domain exists.
 
 ## Deploy
 
-    npm run build
-    vercel --prod --yes
-
+Static export (`output: "export"`) published to GitHub Pages by
+`.github/workflows/pages.yml` on every push to `main`. `public/CNAME` holds the
+custom domain.

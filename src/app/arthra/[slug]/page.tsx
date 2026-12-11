@@ -25,7 +25,7 @@ export async function generateMetadata({
   return {
     title: article.title,
     description: article.excerpt.slice(0, 180),
-    alternates: { canonical: `/arthra/${article.slug}` },
+    alternates: { canonical: `/arthra/${article.slug}/` },
     openGraph: { type: "article", title: article.title, description: article.excerpt },
   };
 }
@@ -191,7 +191,7 @@ export default async function ArticlePage({
     headline: article.title,
     description: article.excerpt,
     inLanguage: "el",
-    mainEntityOfPage: `${siteUrl}/arthra/${article.slug}`,
+    mainEntityOfPage: `${siteUrl}/arthra/${article.slug}/`,
     author: { "@type": "Person", name: practice.name, jobTitle: practice.role },
   };
 
@@ -274,3 +274,5 @@ export default async function ArticlePage({
     </>
   );
 }
+
+export const dynamicParams = false;

@@ -117,3 +117,5 @@ export default async function ServicePage({
     </>
   );
 }
+
+export const dynamicParams = false;

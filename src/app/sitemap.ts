@@ -16,9 +16,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   return routes.map((route) => ({
-    url: `${siteUrl}${route}`,
+    url: `${siteUrl}${route === "/" ? "/" : `${route}/`}`,
     lastModified: new Date(),
     changeFrequency: "monthly",
     priority: route === "/" ? 1 : 0.7,
   }));
 }
+
+export const dynamic = "force-static";

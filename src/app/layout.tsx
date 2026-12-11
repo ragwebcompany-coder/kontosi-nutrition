@@ -20,7 +20,7 @@ const commissioner = Commissioner({
 });
 
 export const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://kontosi-nutrition.vercel.app";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://marialenakontosidiet.gr";
 
 const description =
   "Διαιτολογικά γραφεία σε Λάρισα και Τύρναβο. Κλινική διατροφή με εξειδίκευση (MSc) στη νεφρολογική φροντίδα, μεταβολικά νοσήματα, διαχείριση βάρους και διατροφή στα στάδια της ζωής.";
