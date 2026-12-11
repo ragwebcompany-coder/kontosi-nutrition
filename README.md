@@ -32,6 +32,9 @@ overrides the canonical host once a real domain exists.
 - `sitemap.ts`: bump `SITE_UPDATED` when the text changes.
 - `public/googlef2a2b41062114684.html`: Search Console verification
   (info@astramarketing.gr). Do not delete.
+- `public/f10eb74e604f4520954b6fb65075d75c.txt`: IndexNow key (Bing, Yandex; Bing feeds
+  ChatGPT search and Copilot). After a content change, submit the sitemap URLs to
+  https://api.indexnow.org/indexnow with this key. Do not delete.
 - Check before every push: `python3 ~/.claude/skills/seo-geo-playbook/scripts/seo_audit.py out` → 0 errors.
 
 ## Where things live
